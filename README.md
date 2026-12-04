@@ -1,5 +1,12 @@
 # Credit Card Fraud Detection Using LSTM Networks
 
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![LSTM](https://img.shields.io/badge/Model-LSTM-6F42C1)](https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
+[![Flask](https://img.shields.io/badge/Flask-Web%20App-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A machine learning-based system for detecting potentially fraudulent credit card transactions using **Long Short-Term Memory (LSTM) neural networks**. The project combines deep learning with a Flask web application for transaction risk assessment and interactive prediction.
 
 ## Project Overview
@@ -86,7 +93,7 @@ It is widely used for evaluating fraud detection methods under class imbalance.
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/credit-fraud-lstm.git
+git clone https://github.com/sheikhbadar/credit-fraud-lstm.git
 cd credit-fraud-lstm
 ```
 
@@ -106,7 +113,7 @@ source venv/bin/activate
 
 Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
@@ -159,7 +166,7 @@ Because fraud detection involves imbalanced classification, useful evaluation me
 - ROC AUC
 - Confusion matrix
 
-The project should report evaluation results on held-out data before making claims about detection accuracy or practical reliability.
+Evaluation results should be reported on held-out data before making claims about detection accuracy or practical reliability.
 
 ## Limitations and Future Work
 
