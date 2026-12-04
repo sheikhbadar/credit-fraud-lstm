@@ -1,119 +1,183 @@
-# Credit Card Fraud Detection System
+# Credit Card Fraud Detection Using LSTM Networks
 
-A machine learning-based system for detecting fraudulent credit card transactions using LSTM neural networks.
+A machine learning-based system for detecting potentially fraudulent credit card transactions using **Long Short-Term Memory (LSTM) neural networks**. The project combines deep learning with a Flask web application for transaction risk assessment and interactive prediction.
 
-##  UI Screenshot
+## Project Overview
 
-This is the main fraud detection interface:
+Credit card fraud detection is a challenging classification problem because fraudulent transactions typically represent a small proportion of the available data.
 
-![Fraud UI](assets/fraud-ui1.png)
+This project explores an LSTM-based approach to identifying potentially fraudulent transactions and provides a web interface for submitting transaction information and viewing model predictions.
 
+The system demonstrates the integration of a PyTorch-based neural network with a web application for fraud detection.
 
+## Application Screenshots
 
-##  Prediction Result
+### Fraud Detection Interface
 
-Here's what the prediction output looks like:
+![Fraud Detection Interface](assets/fraud-ui1.png)
 
-![Prediction Output](assets/fraud-ui2.png)
+*Web interface for submitting transaction information and requesting fraud predictions.*
 
+### Prediction Results
 
+![Fraud Prediction Results](assets/fraud-ui2.png)
 
-## Features
+*Example of the prediction output displayed by the application.*
 
-- Real-time fraud detection
-- Multiple risk factor analysis
-- User behavior pattern recognition
-- Web interface for transaction verification
-- Historical transaction analysis
+## Key Features
+
+- LSTM-based neural network for transaction classification
+- Interactive web interface for transaction verification
+- Analysis of transaction features to identify potential fraud
+- Integration of PyTorch models with a Flask backend
+- Support for displaying fraud prediction results
+- Python-based data processing and model development
+
+## Methodology
+
+The system follows a machine learning workflow:
+
+1. **Data Preparation:** Load and preprocess transaction data.
+2. **Model Development:** Implement an LSTM neural network using PyTorch.
+3. **Model Training:** Train the model to distinguish fraudulent and legitimate transactions.
+4. **Prediction:** Use the trained model to classify transaction inputs.
+5. **Application Integration:** Connect the model to a Flask application for interactive predictions.
+
+### Model Architecture
+
+The project uses a Long Short-Term Memory (LSTM) neural network, a recurrent neural network architecture designed to learn dependencies in sequential data.
+
+LSTM networks use gating mechanisms to regulate the flow of information through their hidden states.
+
+The suitability of an LSTM for fraud detection depends on how transaction sequences are constructed. In particular, meaningful temporal modelling requires ordered transaction histories rather than treating unrelated tabular features as time steps.
+
+## Dataset
+
+The project uses the **Credit Card Fraud Detection** dataset available on Kaggle.
+
+[Credit Card Fraud Detection Dataset](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+
+The dataset contains European cardholder transactions recorded in September 2013.
+
+It is widely used for evaluating fraud detection methods under class imbalance.
 
 ## Technologies Used
 
-- Python 3.8+
-- Flask
-- PyTorch
-- scikit-learn
-- NumPy
-- Pandas
+| Technology | Purpose |
+|---|---|
+| Python | Model development and application logic |
+| PyTorch | LSTM neural network implementation |
+| scikit-learn | Machine learning preprocessing and evaluation |
+| Pandas | Dataset handling |
+| NumPy | Numerical operations |
+| Flask | Web application backend |
+| HTML/CSS | User interface |
 
-## Installation
+## Getting Started
 
-1. Clone the repository:
+### Prerequisites
+
+- Python 3.8 or higher
+- pip
+- Git
+
+### Installation
+
+Clone the repository:
+
 ```bash
-git clone https://github.com/yourusername/credit-card-fraud-detection.git
-cd credit-card-fraud-detection
+git clone https://github.com/YOUR_USERNAME/credit-fraud-lstm.git
+cd credit-fraud-lstm
 ```
 
-2. Create a virtual environment:
+Create a virtual environment:
+
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. Install dependencies:
+Activate the environment.
+
+Linux/macOS:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install the required packages:
+
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+### Train the Model
 
-1. Train the model:
 ```bash
 python model.py
 ```
 
-2. Start the Flask server:
+### Run the Application
+
 ```bash
 python app.py
 ```
 
-3. Open your browser and navigate to:
-```
+Open the application in your browser:
+
+```text
 http://localhost:5000
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
-credit-card-fraud-detection/
-├── app.py              # Flask web application
-├── model.py            # LSTM model implementation
-├── templates/          # HTML templates
-├── assets/             # App Screenshots
-├── static/             # CSS and JavaScript files
-├── requirements.txt    # Project dependencies
-└── README.md           # Project overview
-
+credit-fraud-lstm/
+├── app.py
+├── model.py
+├── templates/
+├── static/
+├── assets/
+│   ├── fraud-ui1.png
+│   └── fraud-ui2.png
+├── requirements.txt
+└── README.md
 ```
+
+## Evaluation Considerations
+
+Because fraud detection involves imbalanced classification, useful evaluation measures include:
+
+- Precision and recall for the fraud class
+- F1-score
+- Precision–recall AUC
+- ROC AUC
+- Confusion matrix
+
+The project should report evaluation results on held-out data before making claims about detection accuracy or practical reliability.
+
+## Limitations and Future Work
+
+The current project illustrates an LSTM-based approach to fraud detection. Potential future research directions include:
+
+- Comparing LSTM models with logistic regression, random forests, and gradient-boosted trees
+- Investigating class imbalance and threshold selection
+- Evaluating probability calibration
+- Modelling transaction sequences with temporal information
+- Examining model interpretability and uncertainty
+- Evaluating robustness under changing transaction distributions
+
+These directions are proposed extensions rather than implemented capabilities.
 
 ## Contributing
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Contributions and suggestions are welcome. Feel free to open an issue or submit a pull request.
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Local Development
-1. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-2. Run the application:
-```bash
-python app.py
-```
-
-3. Access the application at `http://localhost:5000`
-
-
-## Environment Variables
-No environment variables are required for this application.
-
-## Dataset
-
-The model is trained on the Credit Card Fraud Detection dataset from Kaggle. The dataset contains transactions made by credit cards in September 2013 by European cardholders.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
